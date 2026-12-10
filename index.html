@@ -287,5 +287,32 @@ function renderCons(){
       <td class="l nm">${r.sell.map(b => `<span class="pill s">${esc((P[b.pid]||{}).name_ko || b.pid)} ${CHG[b.kind][0]}</span>`).join("")}</td></tr>`).join("") + `</tbody></table></div>`;
 }
 </script>
+<!-- sj-tour: 사용법 안내 (공용 /tour/tour.js) -->
+<script>
+window.SJ_TOUR={key:'guru',
+page:()=>{const b=document.querySelector('.tabs .tab[aria-selected="true"]');const t=b?b.dataset.t:'feed';if(t==='people'&&document.querySelector('#detail .detail'))return 'person';return t},
+pages:{
+feed:{label:'① 신규 공시',steps:[
+{sel:'#app .lag',k:'주의',h:'공시는 늦게 나옵니다',p:'13F(기관 분기 보유 보고)는 분기 말 후 최대 45일, 의회 거래도 최대 45일 늦게 공개됩니다. 지금 보유 여부와 다를 수 있습니다.'},
+{sel:'#app .tabs',k:'탭',h:'네 가지 보기',p:'① 신규 공시 · ② 인물별 포트폴리오 · ③ 종목 검색 · ④ 공통 매수 랭킹. 탭마다 처음 들어가면 짧은 안내가 나옵니다.'},
+{sel:'#pane .bar',k:'인물',h:'인물 그룹 필터',p:'전체 · 투자 구루 · 빅테크 CEO · 미국 하원 · 행정부·연준 중 고릅니다.'},
+{sel:'#pane [data-d]',k:'기간',h:'기간',p:'최근 7일 · 30일 · 90일 공시를 봅니다 (공시일 기준).'},
+{sel:'#pane .item',k:'공시',h:'공시 한 줄',p:'누가, 어떤 공시로(13F·Form 4(내부자 거래 보고)·의회 거래 등), 무엇을 사고팔았는지입니다. 인물을 누르면 그 사람 포트폴리오로 이동하고, [원문]으로 공시를 봅니다. \'OCR\'은 스캔 문서를 자동 판독한 것이라 원문 확인이 필요합니다.'}]},
+people:{label:'② 인물별 포트폴리오',steps:[
+{sel:'#pane .cards',k:'인물',h:'인물 카드',p:'그룹별 인물 카드입니다. 카드를 누르면 아래에 보유 종목·거래 내역이 펼쳐지고, 다시 누르면 닫힙니다.'}]},
+person:{label:'인물 상세',steps:[
+{sel:'#detail .kv',k:'요약',h:'공시 요약',p:'공시 주체, 최근 공시일, 13F 기준일·신고 총액·종목 수입니다.'},
+{sel:'#detail .scope',k:'주의',h:'13F 비중의 뜻',p:'13F는 미국 상장 주식·옵션만 신고하므로 \'13F 내 비중\'은 전체 자산 대비 비중이 아닙니다.'},
+{sel:'#detail .sub-tabs',k:'보기',h:'보유 · 변화 · 거래',p:'인물에 따라 버튼이 다릅니다.',ul:['구루: 보유 상위 · 신규 · 증액 · 감액 · 전량매도 (직전 분기 대비)','CEO·대주주: Form 4 거래 · 5% 지분 공시','의원·행정부: 거래 내역 · 공시 원문 목록']},
+{sel:'#detail .tbl-wrap',k:'표',h:'종목 · 거래 표',p:'고른 버튼에 맞춰 티커·회사·13F 내 비중·평가액·주식 수, 또는 거래일·금액·원문 링크가 나옵니다.'}]},
+search:{label:'③ 종목 검색',steps:[
+{sel:'#q',k:'검색',h:'종목으로 찾기',p:'티커나 회사명(예: NVDA, Apple)을 두 글자 이상 입력하면 그 종목을 보유·매매한 구루·CEO·의원 공시를 모아 보여 줍니다.'}]},
+cons:{label:'④ 공통 매수 랭킹',steps:[
+{sel:'#pane .scope',k:'기준',h:'랭킹 기준',p:'같은 기준일 13F를 낸 구루들의 변화를 종목별로 모았습니다. 매수 = 신규+증액, 매도 = 감액+전량매도입니다.'},
+{sel:'#pane .tbl-wrap',k:'랭킹',h:'공통 매수 랭킹',p:'여러 구루가 동시에 산 종목이 위에 옵니다. 매수·매도한 구루 이름도 함께 나옵니다.'}]}
+}};
+</script>
+<script src="/tour/tour.js?v=1" defer></script>
+<!-- /sj-tour -->
 </body>
 </html>
